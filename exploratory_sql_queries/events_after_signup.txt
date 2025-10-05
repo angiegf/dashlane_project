@@ -1,0 +1,23 @@
+SELECT
+    e.event_name,
+    e.event_dt - ua.user_created_dt AS days_since_user_creation,
+    count(e.event_id) AS total_events
+FROM stg_events e
+LEFT JOIN stg_user_attributes ua
+    ON e.user_id = ua.user_id
+GROUP BY 1,2
+ORDER BY 2 DESC
+
+
+days_since_user_creation
+integer
+total_events
+bigint
+1	0	109281
+2	1	28590
+3	2	11536
+4	3	10015
+5	6	9014
+6	5	7930
+7	4	7888
+8	7	335

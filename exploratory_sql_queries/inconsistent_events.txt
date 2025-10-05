@@ -1,0 +1,49 @@
+select 
+    count( distinct user_id)
+from int_events_count
+where log_in_to_dashlane_count = 0
+and add_new_password_to_vault_count 
+    + perform_autofill_count 
+   + generate_password_count 
+   + add_new_payment_method_to_vault_count 
+   + add_new_personal_document_to_vault_count > 0
+
+1790 users never logged in but have other events
+
+
+
+select count(user_id)
+from
+(SELECT 
+   e.*,
+    row_number() OVER (PARTITION BY e.user_id ORDER BY event_date ASC) AS event_order
+FROM stg_events e
+left join stg_user_attributes ua
+    ON e.user_id = ua.user_id
+WHERE ua.flag_valid_retention = 1
+) as o
+WHERE event_order = 1
+and o.event_name = 'log_in_to_dashlane'
+
+7055 users logged in as their first event
+
+event_name
+text
+creation_device
+text
+count
+bigint
+1	log_in_to_dashlane	desktop	3921
+2	log_in_to_dashlane	mobile	3133
+3	add_new_password_to_vault	desktop	1542
+4	generate_password	mobile	620
+5	add_new_password_to_vault	mobile	293
+6	generate_password	desktop	273
+7	add_new_personal_document_to_vault	desktop	160
+8	add_new_payment_method_to_vault	desktop	26
+9	add_new_personal_document_to_vault	mobile	12
+10	perform_autofill	mobile	8
+11	perform_autofill	desktop	5
+12	add_new_payment_method_to_vault	mobile	2
+
+Some users do autofills before any other action(?)

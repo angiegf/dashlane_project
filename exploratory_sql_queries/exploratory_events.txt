@@ -1,0 +1,49 @@
+select distinct event_name from events
+
+event_name
+text
+1	add_new_payment_method_to_vault
+2	generate_password
+3	perform_autofill
+4	add_new_password_to_vault
+5	log_in_to_dashlane
+6	add_new_personal_document_to_vault
+
+select 
+    count(distinct event_id),
+    count(event_id)
+from events
+
+count
+bigint
+count
+bigint
+1	184589	184589
+
+-- event_id is the PK
+
+-- No null user_id nor event_id
+Total events: 184589
+From 10000 distinct users
+
+Most commont event is adding new password, 
+less commmon is new payment method
+
+event_name
+text
+event_count
+bigint
+1	add_new_password_to_vault	111622
+2	log_in_to_dashlane	33823
+3	perform_autofill	19717
+4	generate_password	16969
+5	add_new_personal_document_to_vault	1611
+6	add_new_payment_method_to_vault	847
+
+Events are from March 15th 2022 till April 21st 2022
+--image from Tableau
+min
+timestamp with time zone
+max
+timestamp with time zone
+1	2022-03-15 00:14:56+00	2022-04-21 00:56:00+01

@@ -1,0 +1,159 @@
+version: 2
+
+models:
+  - name: mart_user_final
+    description: "Final aggregated user-level metrics for analysis."
+    columns:
+      - name: user_id
+        data_type: text
+        description: "Unique identifier for the user, foreign key to stg_user_attributes.user_id."
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('stg_user_attributes')
+              field: user_id
+
+      - name: creation_app_platform
+        data_type: text
+        description: "Platform where the user created their account"
+
+      - name: creation_device
+        data_type: text
+        description: "Whether the user created their account on a mobile or desktop device"
+
+      - name: flag_retained_4_weeks
+        data_type: integer
+        description: "A binary flag (1 if retained, 0 if not), is a strong indicator of successful trial conversion."
+
+      - name: user_created_dt
+        data_type: date
+        description: "Date the user account was created"
+
+      - name: flag_add_new_password_to_vault_day0
+        data_type: integer
+        description: "1 if the user added a new password to their vault on the day of account creation (Day 0), 0 otherwise."
+
+      - name: flag_log_in_to_dashlane_day0
+        data_type: integer
+        description: "1 if the user logged in to Dashlane on the day of account creation (Day 0), 0 otherwise."
+
+      - name: flag_perform_autofill_day0
+        data_type: integer
+        description: "1 if the user performed an autofill event on the day of account creation (Day 0), 0 otherwise."
+
+      - name: flag_generate_password_day0
+        data_type: integer
+        description: "1 if the user generated a password on the day of account creation (Day 0), 0 otherwise."
+
+      - name: flag_add_new_payment_method_to_vault_day0
+        data_type: integer
+        description: "1 if the user added a new payment method to their vault on the day of account creation (Day 0), 0 otherwise."
+
+      - name: flag_add_new_personal_document_to_vault_day0
+        data_type: integer
+        description: "1 if the user added a new personal document to their vault on the day of account creation (Day 0), 0 otherwise."
+
+      - name: add_new_password_to_vault_count_day0
+        data_type: numeric
+        description: "Number of times the user added a new password to their vault on the day of account creation (Day 0)."
+
+      - name: log_in_to_dashlane_count_day0
+        data_type: numeric
+        description: "Number of times the user logged in to Dashlane on the day of account creation (Day 0)."
+
+      - name: perform_autofill_count_day0
+        data_type: numeric
+        description: "Number of times the user performed an autofill event on the day of account creation (Day 0)."
+
+      - name: generate_password_count_day0
+        data_type: numeric
+        description: "Number of times the user generated a password on the day of account creation (Day 0)."
+
+      - name: add_new_payment_method_to_vault_count_day0
+        data_type: numeric
+        description: "Number of times the user added a new payment method to their vault on the day of account creation (Day 0)."
+
+      - name: add_new_personal_document_to_vault_count_day0
+        data_type: numeric
+        description: "Number of times the user added a new personal document to their vault on the day of account creation (Day 0)."
+
+      - name: flag_add_new_password_to_vault
+        data_type: integer
+        description: "1 if the user added a new password to their vault during the first 7 days after account creation, 0 otherwise."
+
+      - name: flag_log_in_to_dashlane
+        data_type: integer
+        description: "1 if the user logged in to Dashlane during the first 7 days after account creation, 0 otherwise." 
+
+      - name: flag_perform_autofill
+        data_type: integer
+        description: "1 if the user performed an autofill event during the first 7 days after account creation, 0 otherwise."
+
+      - name: flag_generate_password
+        data_type: integer
+        description: "1 if the user generated a password during the first 7 days after account creation, 0 otherwise."
+
+      - name: flag_add_new_payment_method_to_vault
+        data_type: integer
+        description: "1 if the user added a new payment method to their vault during the first 7 days after account creation, 0 otherwise."
+
+      - name: flag_add_new_personal_document_to_vault
+        data_type: integer
+        description: "1 if the user added a new personal document to their vault during the first 7 days after account creation, 0 otherwise."
+
+      - name: add_new_password_to_vault_count_total
+        data_type: numeric
+        description: "Total number of times the user added a new password to their vault during the first 7 days after account creation."
+
+      - name: log_in_to_dashlane_count_total
+        data_type: numeric
+        description: "Total number of times the user logged in to Dashlane during the first 7 days after account creation."
+
+      - name: perform_autofill_count_total
+        data_type: numeric
+        description: "Total number of times the user performed an autofill event during the first 7 days after account creation."
+
+      - name: generate_password_count_total
+        data_type: numeric
+        description: "Total number of times the user generated a password during the first 7 days after account creation."
+
+      - name: add_new_payment_method_to_vault_count_total
+        data_type: numeric
+        description: "Total number of times the user added a new payment method to their vault during the first 7 days after account creation."
+
+      - name: add_new_personal_document_to_vault_count_total
+        data_type: numeric
+        description: "Total number of times the user added a new personal document to their vault during the first 7 days after account creation."
+
+      - name: total_events_count
+        data_type: numeric
+        description: "Total number of key events (add_new_password_to_vault, log_in_to_dashlane, perform_autofill, generate_password, add_new_payment_method_to_vault, add_new_personal_document_to_vault) the user performed during the first 7 days after account creation."
+
+      - name: days_to_first_add_new_password_to_vault
+        data_type: integer
+        description: "Number of days from account creation to the first time the user added a new password to their vault. If the user never performed this event during the first 7 days after account creation, this value is null."
+
+      - name: days_to_first_log_in_to_dashlane
+        data_type: integer
+        description: "Number of days from account creation to the first time the user logged in to Dashlane. If the user never performed this event during the first 7 days after account creation, this value is null."
+
+      - name: days_to_first_perform_autofill
+        data_type: integer
+        description: "Number of days from account creation to the first time the user performed an autofill event. If the user never performed this event during the first 7 days after account creation, this value is null."
+
+      - name: days_to_first_generate_password
+        data_type: integer
+        description: "Number of days from account creation to the first time the user generated a password. If the user never performed this event during the first 7 days after account creation, this value is null."
+
+      - name: days_to_first_add_new_payment_method_to_vault
+        data_type: integer
+        description: "Number of days from account creation to the first time the user added a new payment method to their vault. If the user never performed this event during the first 7 days after account creation, this value is null."
+
+      - name: days_to_first_add_new_personal_document_to_vault
+        data_type: integer
+        description: "Number of days from account creation to the first time the user added a new personal document to their vault. If the user never performed this event during the first 7 days after account creation, this value is null."
+
+      - name: unique_event_count
+        data_type: integer
+        description: " Number of unique key events (add_new_password_to_vault, log_in_to_dashlane, perform_autofill, generate_password, add_new_payment_method_to_vault, add_new_personal_document_to_vault) the user performed during the first 7 days after account creation. This metric indicates the breadth of user engagement with different features of the product."

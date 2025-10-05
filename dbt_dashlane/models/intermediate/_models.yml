@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: int_events_count_by_day
+    description: "Count of key user events per user per day since account creation."
+    tests:
+    - dbt_utils.unique_combination_of_columns:
+        combination_of_columns:
+          - user_id
+          - days_since_account_creation
+    columns:
+      - name: user_id
+        data_type: text
+        description: "Unique identifier for the user, foreign key to stg_user_attributes.user_id."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_user_attributes')
+              field: user_id
+
+      - name: days_since_account_creation
+        data_type: integer
+        description: " Number of days since the user created their account (0 = account creation day, 1 = day after account creation, etc.)."
+
+      - name: add_new_password_to_vault_count
+        data_type: bigint
+        description: "Number of times the user added a new password to their vault on that day."
+
+      - name: log_in_to_dashlane_count
+        data_type: bigint
+        description: "Number of times the user logged in to Dashlane on that day."
+
+      - name: perform_autofill_count
+        data_type: bigint
+        description: "Number of times the user performed an autofill event on that day."
+
+      - name: generate_password_count
+        data_type: bigint
+        description: "Number of times the user generated a password on that day."
+
+      - name: add_new_personal_document_to_vault_count
+        data_type: bigint
+        description: " Number of times the user added a new personal document to their vault on that day."
+
+      - name: add_new_payment_method_to_vault_count
+        data_type: bigint
+        description: "Number of times the user added a new payment method to their vault on that day."

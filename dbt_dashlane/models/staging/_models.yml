@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_user_attributes
+    description: "Attributes for each user, one row per user."
+    columns:
+      - name: user_id
+        data_type: text
+        description: "Unique identifier for the user, the primary key."
+        tests:
+          - not_null
+          - unique
+
+      - name: creation_app_platform
+        data_type: text
+        description: "Platform where the user created their account"
+
+      - name: creation_device
+        data_type: text
+        description: "Whether the user created their account on a mobile or desktop device"
+
+      - name: flag_retained_4_weeks
+        data_type: integer
+        description: >
+          A binary flag (1 if retained, 0 if not). This flag is set to 1 if the user had recorded at
+          least one “active” event in their 4th week after account creation (i.e., between Day
+          21 and Day 28 inclusive, where Day 0 is the creation_date). This metric is a
+          strong indicator of successful trial conversion.     
+        tests:
+          - accepted_values:
+              values: [0, 1]
+              quote: false
+
+      - name: user_created_dt
+        data_type: date
+        description: "Date the user account was created"
+
+      - name: flag_valid_retention
+        data_type: integer
+        description: "A binary flag (1 if valid retention flag, 0 if not). This flag is set to 1 if the user_retained_4_weeks value is either 0 or 1, otherwise it is set to 0."
+
+  - name: stg_events
+    description: "Records of user events within the Dashlane product, during their first 7 days after account creation."
+    columns:
+      - name: event_id
+        data_type: text
+        description: "Unique identifier for the user event, the primary key."
+        tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        data_type: text
+        description: " Identifier for the user who performed the event, foreign key to stg_user_attributes.user_id"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_user_attributes')
+              field: user_id
+
+      - name: event_name
+        data_type: text
+        description: "Name of the event performed by the user"
+
+      - name: event_dt
+        data_type: date
+        description: "Date on which the event occurred"
+
+      - name: event_date
+        data_type: timestamp with time zone
+        description: "Date and time at which the event occurred"

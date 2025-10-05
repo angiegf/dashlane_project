@@ -1,0 +1,63 @@
+select 
+    count(distinct user_id),
+    count(user_id)
+from user_attributes
+
+10 000 users, user_id is PK
+
+Users were created between March 15th and April 14th
+
+select 
+    max(user_created_on)
+    , min(user_created_on)
+from user_attributes
+
+max
+date
+min
+date
+1	2022-04-14	2022-03-15
+
+platform where the account was created:
+creation_app_platform
+creation_app_platform
+text
+user_count
+bigint
+1	saex	4452
+2	android	2622
+3	ios	1447
+4	web	1365
+5	catalyst	114
+
+There are 5 rows which don't obey the binary flag rule
+
+select 
+    user_retained_4_weeks
+    , count(user_id) as user_count
+from user_attributes
+group by 1
+order by 2 desc
+	
+user_retained_4_weeks
+integer
+user_count
+bigint
+1	0	6991
+2	1	3004
+3	-3	5
+
+4 out of 5 come from the saex platform
+user_id
+text
+creation_app_platform
+text
+user_created_on
+date
+user_retained_4_weeks
+integer
+1	a6404741-82c9-498c	android	2022-04-09	-3
+2	de77882b-7c2d-48c6	saex	2022-03-17	-3
+3	c1745b73-2039-451d	saex	2022-03-19	-3
+4	39aece53-5aaf-484e	saex	2022-03-20	-3
+5	4d8e8e41-3b16-4739	saex	2022-04-05	-3
